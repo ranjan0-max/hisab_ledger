@@ -9,6 +9,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\LedgerTransactionController;
 use App\Http\Controllers\DailyEntryController;
+use App\Http\Controllers\DateWiseEntryController;
 use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\SlowQueryController;
 use App\Http\Controllers\DatabaseBackupController;
@@ -105,6 +106,17 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/suppliers', [ContactController::class, 'store'])->name('suppliers.store');
         Route::put('/suppliers/{contact}', [ContactController::class, 'update'])->name('suppliers.update');
     });
+
+    // Date wise entries modal (JSON) on the customers, suppliers and daily pages
+    Route::get('/date-wise/customers', [DateWiseEntryController::class, 'customers'])
+        ->middleware('permission:customers.view')
+        ->name('date-wise.customers');
+    Route::get('/date-wise/suppliers', [DateWiseEntryController::class, 'suppliers'])
+        ->middleware('permission:suppliers.view')
+        ->name('date-wise.suppliers');
+    Route::get('/date-wise/daily', [DateWiseEntryController::class, 'daily'])
+        ->middleware('permission:daily.view')
+        ->name('date-wise.daily');
 
     // Transaction Routes
     Route::post('/transactions', [LedgerTransactionController::class, 'store'])->name('transactions.store');

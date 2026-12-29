@@ -239,6 +239,19 @@
         </div>
     </div>
 
+    @include('partials.date_wise_modal', [
+        'dwId' => 'dwDaily',
+        'dwUrl' => route('date-wise.daily'),
+        'dwTitle' => 'Daily Entries',
+        'dwName' => 'Customer',
+        'dwType' => 'Status',
+        'dwAmounts' => [
+            ['label' => 'Total', 'class' => 'dark'],
+            ['label' => 'Paid', 'class' => 'success'],
+            ['label' => 'Remaining', 'class' => 'danger'],
+        ],
+    ])
+
     <!-- Filters -->
     <div class="card border-0 shadow-sm mb-4">
         <div class="card-body">

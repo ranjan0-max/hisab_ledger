@@ -299,6 +299,15 @@
             </div>
         </div>
 
+        @include('partials.date_wise_modal', [
+            'dwId' => 'dwCustomers',
+            'dwUrl' => route('date-wise.customers'),
+            'dwTitle' => 'Customer Entries',
+            'dwName' => 'Customer',
+            'dwType' => 'Type',
+            'dwAmounts' => [['label' => 'Amount', 'class' => null]],
+        ])
+
         <!-- Search & Inactivity Filters -->
         <div class="card customer-filter-card mb-4">
             <div class="card-body p-3 p-md-4">

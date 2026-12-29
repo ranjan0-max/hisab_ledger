@@ -164,6 +164,15 @@
         </div>
     </div>
 
+    @include('partials.date_wise_modal', [
+        'dwId' => 'dwSuppliers',
+        'dwUrl' => route('date-wise.suppliers'),
+        'dwTitle' => 'Supplier Entries',
+        'dwName' => 'Supplier',
+        'dwType' => 'Type',
+        'dwAmounts' => [['label' => 'Amount', 'class' => null]],
+    ])
+
     <!-- Search Bar -->
     <div class="card supplier-filter-card mb-4">
         <div class="card-body p-3">
